@@ -6,47 +6,78 @@
 //
 
 import UIKit
+import SafariServices
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
         guard let _ = (scene as? UIWindowScene) else { return }
+        
+        // handle deep link if the app was launched via a URL
+        if let url = connectionOptions.urlContexts.first?.url {
+            handleDeepLink(url)
+        }
     }
-
-    func sceneDidDisconnect(_ scene: UIScene) {
-        // Called as the scene is being released by the system.
-        // This occurs shortly after the scene enters the background, or when its session is discarded.
-        // Release any resources associated with this scene that can be re-created the next time the scene connects.
-        // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
-    }
-
-    func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
-    }
-
-    func sceneWillResignActive(_ scene: UIScene) {
-        // Called when the scene will move from an active state to an inactive state.
-        // This may occur due to temporary interruptions (ex. an incoming phone call).
-    }
-
-    func sceneWillEnterForeground(_ scene: UIScene) {
-        // Called as the scene transitions from the background to the foreground.
-        // Use this method to undo the changes made on entering the background.
+    
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else { return }
+        handleDeepLink(url)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        // Called as the scene transitions from the foreground to the background.
-        // Use this method to save data, release shared resources, and store enough scene-specific state information
-        // to restore the scene back to its current state.
+        CoreDataStack.shared.saveContext()
     }
-
-
+    
+    // MARK: - Deep Link Handling
+    
+    // Format: newsapp://article?url=https://example.com/some-article
+    // Test:   xcrun simctl openurl booted "newsapp://article?url=https://www.bbc.com/news"
+    
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme == "newsapp" else { return }
+        
+        switch url.host {
+        case "article":
+            guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+                  let articleURLString = components.queryItems?.first(where: { $0.name == "url" })?.value,
+                  let articleURL = URL(string: articleURLString) else {
+                return
+            }
+            
+            openArticleInSafari(articleURL)
+            
+        default:
+            break
+        }
+    }
+    
+    private func openArticleInSafari(_ articleURL: URL) {
+        // small delay to ensure the UI is ready
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let rootVC = self?.window?.rootViewController else { return }
+            
+            var topVC = rootVC
+            while let presented = topVC.presentedViewController {
+                topVC = presented
+            }
+            
+            if let tabBar = rootVC as? UITabBarController,
+               let navController = tabBar.selectedViewController as? UINavigationController {
+                topVC = navController.visibleViewController ?? navController
+            }
+            
+            let config = SFSafariViewController.Configuration()
+            config.entersReaderIfAvailable = true
+            
+            let safariVC = SFSafariViewController(url: articleURL, configuration: config)
+            safariVC.preferredControlTintColor = .systemBlue
+            topVC.present(safariVC, animated: true)
+        }
+    }
 }
-

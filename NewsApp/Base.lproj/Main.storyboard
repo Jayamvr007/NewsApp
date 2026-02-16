@@ -1,24 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="dql-Wk-fSe">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
-        <scene sceneID="tne-QT-ifu">
+        <!--Tab Bar Controller-->
+        <scene sceneID="f3M-kq-NRu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+                <tabBarController id="dql-Wk-fSe" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="97g-qY-5FL">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="uN8-LJ-0KK" kind="relationship" relationship="viewControllers" id="L13-Vx-aTP"/>
+                        <segue destination="nav-SR-ch1" kind="relationship" relationship="viewControllers" id="seg-SR-tab"/>
+                        <segue destination="12E-IN-xg6" kind="relationship" relationship="viewControllers" id="fIm-m3-E1c"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Pe8-ZA-dGc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-822" y="-816"/>
+        </scene>
+        <!--Feed-->
+        <scene sceneID="eN6-up-g1z">
+            <objects>
+                <navigationController id="uN8-LJ-0KK" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Feed" image="newspaper.fill" catalog="system" id="rgu-Ch-a2t"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NBP-Rf-xb8">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="QNh-pP-Yza" kind="relationship" relationship="rootViewController" id="sgS-wV-NOt"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vhJ-O2-1v1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="416" y="62"/>
+        </scene>
+        <!--News Feed-->
+        <scene sceneID="QbD-xC-Dcj">
+            <objects>
+                <viewController id="QNh-pP-Yza" customClass="FeedViewController" customModule="NewsApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="OC7-cr-A4J">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="EjK-Y4-DGW">
+                                <rect key="frame" x="0.0" y="103" width="393" height="50"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="2Tn-sa-Sig"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="8" minimumInteritemSpacing="8" id="NO3-W2-4uq">
+                                    <size key="itemSize" width="80" height="32"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="FhZ-zK-hd8">
+                                <rect key="frame" x="0.0" y="153" width="393" height="616"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="FU7-WP-ady">
+                                <rect key="frame" x="186.66666666666666" y="426" width="20" height="20"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Yej-jk-N2g"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Yej-jk-N2g" firstAttribute="bottom" secondItem="FhZ-zK-hd8" secondAttribute="bottom" id="4Eg-M0-8LQ"/>
+                            <constraint firstItem="FhZ-zK-hd8" firstAttribute="top" secondItem="EjK-Y4-DGW" secondAttribute="bottom" id="KY4-f3-aEM"/>
+                            <constraint firstItem="Yej-jk-N2g" firstAttribute="trailing" secondItem="EjK-Y4-DGW" secondAttribute="trailing" id="NOb-iy-n9B"/>
+                            <constraint firstItem="FU7-WP-ady" firstAttribute="centerY" secondItem="Yej-jk-N2g" secondAttribute="centerY" id="RgX-EC-8fQ"/>
+                            <constraint firstItem="EjK-Y4-DGW" firstAttribute="top" secondItem="Yej-jk-N2g" secondAttribute="top" id="aZe-er-9mZ"/>
+                            <constraint firstItem="FU7-WP-ady" firstAttribute="centerX" secondItem="Yej-jk-N2g" secondAttribute="centerX" id="etG-pj-1qg"/>
+                            <constraint firstItem="FhZ-zK-hd8" firstAttribute="leading" secondItem="Yej-jk-N2g" secondAttribute="leading" id="gCF-rN-LvA"/>
+                            <constraint firstItem="Yej-jk-N2g" firstAttribute="trailing" secondItem="FhZ-zK-hd8" secondAttribute="trailing" id="nOk-SV-o30"/>
+                            <constraint firstItem="EjK-Y4-DGW" firstAttribute="leading" secondItem="Yej-jk-N2g" secondAttribute="leading" id="tQT-x1-9PN"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="News Feed" id="2z3-OM-qBa"/>
+                    <connections>
+                        <outlet property="categoryCollectionView" destination="EjK-Y4-DGW" id="t3y-dm-BU5"/>
+                        <outlet property="loadingIndicator" destination="FU7-WP-ady" id="Trf-EB-7xB"/>
+                        <outlet property="tableView" destination="FhZ-zK-hd8" id="rQN-0o-2AT"/>
+                        <segue destination="00z-Cg-dnm" kind="show" identifier="showDetail" id="seg-FD-dtl"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="U8h-1A-YwL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1257" y="62"/>
+        </scene>
+        <!--Search-->
+        <scene sceneID="scn-SR-nav">
+            <objects>
+                <navigationController id="nav-SR-ch1" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Search" image="magnifyingglass" catalog="system" id="tab-SR-itm"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar-SR-nav">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vc-SR-rch" kind="relationship" relationship="rootViewController" id="seg-SR-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-SR-ph1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="564" y="-1663"/>
+        </scene>
+        <!--Search-->
+        <scene sceneID="scn-SR-vc1">
+            <objects>
+                <viewController id="vc-SR-rch" customClass="SearchViewController" customModule="NewsApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vw-SR-mn1">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search news articles..." translatesAutoresizingMaskIntoConstraints="NO" id="sb-SR-bar">
+                                <rect key="frame" x="0.0" y="103" width="393" height="56"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tv-SR-tbl">
+                                <rect key="frame" x="0.0" y="159" width="393" height="610"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search for news articles by keyword" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lb-SR-emp">
+                                <rect key="frame" x="59.666666666666657" y="426" width="273.66666666666674" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" systemColor="tertiaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sa-SR-gd1"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="sb-SR-bar" firstAttribute="top" secondItem="sa-SR-gd1" secondAttribute="top" id="c1-SR-top"/>
+                            <constraint firstItem="sb-SR-bar" firstAttribute="leading" secondItem="sa-SR-gd1" secondAttribute="leading" id="c2-SR-ld"/>
+                            <constraint firstItem="sa-SR-gd1" firstAttribute="trailing" secondItem="sb-SR-bar" secondAttribute="trailing" id="c3-SR-tr"/>
+                            <constraint firstItem="tv-SR-tbl" firstAttribute="top" secondItem="sb-SR-bar" secondAttribute="bottom" id="c4-SR-tvt"/>
+                            <constraint firstItem="tv-SR-tbl" firstAttribute="leading" secondItem="sa-SR-gd1" secondAttribute="leading" id="c5-SR-tvl"/>
+                            <constraint firstItem="sa-SR-gd1" firstAttribute="trailing" secondItem="tv-SR-tbl" secondAttribute="trailing" id="c6-SR-tvr"/>
+                            <constraint firstItem="sa-SR-gd1" firstAttribute="bottom" secondItem="tv-SR-tbl" secondAttribute="bottom" id="c7-SR-tvb"/>
+                            <constraint firstItem="lb-SR-emp" firstAttribute="centerX" secondItem="sa-SR-gd1" secondAttribute="centerX" id="c8-SR-cx"/>
+                            <constraint firstItem="lb-SR-emp" firstAttribute="centerY" secondItem="sa-SR-gd1" secondAttribute="centerY" id="c9-SR-cy"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Search" id="ni-SR-itm"/>
+                    <connections>
+                        <outlet property="emptyStateLabel" destination="lb-SR-emp" id="ol-SR-lb"/>
+                        <outlet property="searchBar" destination="sb-SR-bar" id="ol-SR-sb"/>
+                        <outlet property="tableView" destination="tv-SR-tbl" id="ol-SR-tv"/>
+                        <segue destination="00z-Cg-dnm" kind="show" identifier="showDetailFromSearch" id="seg-SR-dtl"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-SR-vc1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1931" y="-1730"/>
+        </scene>
+        <!--Bookmarks-->
+        <scene sceneID="yJY-Bg-N3q">
+            <objects>
+                <navigationController id="12E-IN-xg6" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Bookmarks" image="bookmark.fill" catalog="system" id="14P-rN-go3"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="7zn-lL-WHP">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="J64-zw-J1Z" kind="relationship" relationship="rootViewController" id="6mQ-EH-3a5"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ckh-6x-7O7" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="686" y="-707"/>
+        </scene>
+        <!--Bookmarks-->
+        <scene sceneID="HG7-sU-Q6n">
+            <objects>
+                <viewController id="J64-zw-J1Z" customClass="BookmarksViewController" customModule="NewsApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="xmL-G9-253">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="vGd-lQ-BSe">
+                                <rect key="frame" x="0.0" y="103" width="393" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No bookmarked articles yet..." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EmA-hj-MDe">
+                                <rect key="frame" x="85.333333333333329" y="426" width="222.66666666666669" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" systemColor="tertiaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="O5L-m6-GqO"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="O5L-m6-GqO" firstAttribute="bottom" secondItem="vGd-lQ-BSe" secondAttribute="bottom" id="0g6-ri-BUw"/>
+                            <constraint firstItem="vGd-lQ-BSe" firstAttribute="leading" secondItem="O5L-m6-GqO" secondAttribute="leading" id="1hu-Wb-VIa"/>
+                            <constraint firstItem="vGd-lQ-BSe" firstAttribute="top" secondItem="O5L-m6-GqO" secondAttribute="top" id="Ss7-aa-EvO"/>
+                            <constraint firstItem="EmA-hj-MDe" firstAttribute="centerX" secondItem="O5L-m6-GqO" secondAttribute="centerX" id="edI-Rk-e8g"/>
+                            <constraint firstItem="EmA-hj-MDe" firstAttribute="centerY" secondItem="O5L-m6-GqO" secondAttribute="centerY" id="i2q-gC-vcN"/>
+                            <constraint firstItem="O5L-m6-GqO" firstAttribute="trailing" secondItem="vGd-lQ-BSe" secondAttribute="trailing" id="z0e-Zf-eCa"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Bookmarks" id="23x-vx-mqv"/>
+                    <connections>
+                        <outlet property="emptyStateLabel" destination="EmA-hj-MDe" id="n6a-H1-sAM"/>
+                        <outlet property="tableView" destination="vGd-lQ-BSe" id="WtH-t7-OmN"/>
+                        <segue destination="00z-Cg-dnm" kind="show" identifier="showDetailFromBookmarks" id="seg-BK-dtl"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PSD-kc-JIz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1674" y="-707"/>
+        </scene>
+        <!--Detail View Controller-->
+        <scene sceneID="dJg-M1-FJ8">
+            <objects>
+                <viewController id="00z-Cg-dnm" customClass="DetailViewController" customModule="NewsApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PIm-v9-Bu4">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="zcm-SN-0Np"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="ni-DT-ttl"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="eIh-qD-Ttm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2961" y="-707"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="seg-SR-dtl"/>
+    </inferredMetricsTieBreakers>
+    <resources>
+        <image name="bookmark.fill" catalog="system" width="110" height="128"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="117"/>
+        <image name="newspaper.fill" catalog="system" width="128" height="112"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>
