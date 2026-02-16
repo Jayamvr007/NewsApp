@@ -17,13 +17,13 @@ final class ArticleCacheStore {
         self.coreDataStack = coreDataStack
     }
     
-    // MARK: - Cache articles from a successful API response
+    // MARK: - Public
     
     func cacheArticles(_ articles: [Article], category: String, page: Int) {
         let context = coreDataStack.newBackgroundContext()
         
         context.perform {
-            // Clear previous cache for this category + page combo before saving fresh data
+    
             let deleteRequest: NSFetchRequest<CachedArticle> = CachedArticle.fetchRequest()
             deleteRequest.predicate = NSPredicate(format: "category == %@ AND page == %d", category, page)
             
@@ -50,7 +50,6 @@ final class ArticleCacheStore {
         }
     }
     
-    // MARK: - Fetch cached articles (used when offline)
     
     func fetchCached(category: String, page: Int) -> [Article] {
         let context = coreDataStack.viewContext
@@ -67,7 +66,7 @@ final class ArticleCacheStore {
         }
     }
     
-    // MARK: - Clear stale cache (older than 24 hours)
+
     
     func clearStaleCache() {
         let context = coreDataStack.newBackgroundContext()

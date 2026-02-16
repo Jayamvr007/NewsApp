@@ -21,15 +21,12 @@ final class CoreDataStack {
         persistentContainer = NSPersistentContainer(name: "NewsApp")
         persistentContainer.loadPersistentStores { description, error in
             if let error = error {
-                // In production, handle this more gracefully.
-                // For now, this is fine for development.
                 fatalError("CoreData failed to load: \(error.localizedDescription)")
             }
         }
         persistentContainer.viewContext.automaticallyMergesChangesFromParent = true
     }
     
-    /// Convenience initializer for unit testing with an in-memory store
     init(inMemory: Bool) {
         persistentContainer = NSPersistentContainer(name: "NewsApp")
         if inMemory {

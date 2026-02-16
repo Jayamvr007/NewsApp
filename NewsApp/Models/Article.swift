@@ -17,7 +17,6 @@ struct Article: Codable, Hashable {
     let publishedAt: String
     let content: String?
     
-    // Unique identifier for diffable data source and bookmark checks
     var id: String { url }
     
     var publishedDate: Date? {
@@ -26,7 +25,6 @@ struct Article: Codable, Hashable {
         if let date = formatter.date(from: publishedAt) {
             return date
         }
-        // fallback without fractional seconds
         formatter.formatOptions = [.withInternetDateTime]
         return formatter.date(from: publishedAt)
     }

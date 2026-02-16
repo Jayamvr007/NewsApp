@@ -100,7 +100,7 @@ final class NetworkManagerTests: XCTestCase {
 
 // MARK: - NetworkError needs Equatable for test assertions
 
-extension NetworkError: Equatable {
+extension NetworkError: @retroactive Equatable {
     public static func == (lhs: NetworkError, rhs: NetworkError) -> Bool {
         switch (lhs, rhs) {
         case (.invalidURL, .invalidURL),

@@ -9,7 +9,6 @@ import UIKit
 
 class CategoryCollectionViewCell: UICollectionViewCell {
     
-    // MARK: - UI Elements (created programmatically, no XIB needed)
     
     let categoryLabel: UILabel = {
         let label = UILabel()
@@ -20,8 +19,6 @@ class CategoryCollectionViewCell: UICollectionViewCell {
         return label
     }()
     
-    // MARK: - Init
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupViews()
@@ -31,8 +28,6 @@ class CategoryCollectionViewCell: UICollectionViewCell {
         super.init(coder: coder)
         setupViews()
     }
-    
-    // MARK: - Setup
     
     private func setupViews() {
         contentView.layer.cornerRadius = 14

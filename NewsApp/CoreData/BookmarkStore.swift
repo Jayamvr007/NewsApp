@@ -12,7 +12,6 @@ final class BookmarkStore {
     
     static let shared = BookmarkStore()
     
-    // Publishes the current list of bookmarked articles so VMs can subscribe
     private(set) var bookmarksPublisher = CurrentValueSubject<[Article], Never>([])
     
     private let coreDataStack: CoreDataStack
@@ -27,7 +26,6 @@ final class BookmarkStore {
     func save(article: Article) {
         let context = coreDataStack.viewContext
         
-        // avoid duplicates
         guard !isBookmarked(url: article.url) else { return }
         
         let entity = BookmarkedArticle(context: context)
